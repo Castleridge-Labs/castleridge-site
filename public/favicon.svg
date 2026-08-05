@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" fill="#f7f4ef"/>
+  <!-- Registration mark: circle + crosshairs in oxide -->
+  <circle cx="16" cy="16" r="11" stroke="#c45c1a" stroke-width="1.5" fill="none"/>
+  <line x1="16" y1="3" x2="16" y2="29" stroke="#c45c1a" stroke-width="1.5"/>
+  <line x1="3" y1="16" x2="29" y2="16" stroke="#c45c1a" stroke-width="1.5"/>
+  <!-- Inner mark -->
+  <circle cx="16" cy="16" r="3" fill="#c45c1a"/>
+</svg>
