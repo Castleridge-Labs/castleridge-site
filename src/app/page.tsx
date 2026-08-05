@@ -93,18 +93,18 @@ export default function Home() {
               <span className="product-item__status status--live">Live</span>
             </li>
 
-            {/* AI Employees */}
+            {/* Agent Fleet */}
             <li className="product-item">
               <span className="product-item__num label">03</span>
               <div className="product-item__body">
-                <h3 className="product-item__name">AI Employees</h3>
+                <h3 className="product-item__name">Agent Fleet</h3>
                 <p className="product-item__desc">
-                  Role-specific AI workers for repeatable virtual-assistant
-                  tasks — templated responses, data entry, scheduling, and
-                  other structured back-office workflows.
+                  Reusable role-specific business agents that handle the
+                  recurring work of operating a company — so teams can focus
+                  on the parts that actually require judgment.
                 </p>
               </div>
-              <span className="product-item__status status--dev">In validation</span>
+              <span className="product-item__status status--dev">In development</span>
             </li>
           </ul>
         </div>
