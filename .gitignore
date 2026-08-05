@@ -1,0 +1,8 @@
+.next/
+node_modules/
+out/
+.wrangler/
+.playwright-cli/
+output/
+*.tsbuildinfo
+.DS_Store
