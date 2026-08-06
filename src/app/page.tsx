@@ -1,193 +1,311 @@
+import type { CSSProperties } from 'react';
+
+import LoopField from '@/components/LoopField';
+import Reveal from '@/components/Reveal';
+
+/* ── Product diagrams ─────────────────────────────────────────────────
+   Abstract system diagrams, not screenshots or mockups. They describe the
+   shape of each product's recurring loop without claiming UI we have not
+   shown. Decorative — labelled aria-hidden. */
+
+function DiagramPractice() {
+  return (
+    <svg viewBox="0 0 240 140" className="diagram" aria-hidden="true">
+      <path className="diagram__trace" d="M12 118 C 60 118, 62 78, 104 78 S 152 40, 196 40 L 228 26" />
+      <path className="diagram__ghost" d="M12 128 C 70 128, 74 104, 120 104 S 176 84, 228 78" />
+      {[
+        [12, 118],
+        [66, 106],
+        [104, 78],
+        [152, 58],
+        [196, 40],
+        [228, 26],
+      ].map(([cx, cy], i) => (
+        <circle key={cx} className="diagram__node" cx={cx} cy={cy} r={i === 5 ? 5 : 3.2} />
+      ))}
+      <g className="diagram__grid">
+        {[26, 54, 82, 110].map((y) => (
+          <line key={y} x1="4" y1={y} x2="236" y2={y} />
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+function DiagramCalendar() {
+  return (
+    <svg viewBox="0 0 240 140" className="diagram" aria-hidden="true">
+      <g className="diagram__grid">
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <line key={i} x1={20 + i * 40} y1="14" x2={20 + i * 40} y2="126" />
+        ))}
+      </g>
+      {[
+        [20, 44, 26],
+        [60, 62, 18],
+        [100, 34, 34],
+        [140, 70, 22],
+        [180, 50, 30],
+      ].map(([x, y, h]) => (
+        <rect key={x} className="diagram__card" x={x} y={y} width="30" height={h} rx="1.5" />
+      ))}
+      <path className="diagram__trace" d="M20 92 L 60 92 L 100 92 L 140 92 L 180 92 L 224 92" />
+      <circle className="diagram__node" cx="100" cy="92" r="5" />
+    </svg>
+  );
+}
+
+function DiagramFleet() {
+  return (
+    <svg viewBox="0 0 240 140" className="diagram" aria-hidden="true">
+      <path className="diagram__ghost" d="M24 70 H 210" />
+      {[24, 86, 148, 210].map((x, i) => (
+        <g key={x}>
+          <rect
+            className={i === 3 ? 'diagram__gate diagram__gate--open' : 'diagram__gate'}
+            x={x - 11}
+            y="56"
+            width="22"
+            height="28"
+            rx="1.5"
+          />
+          <circle className="diagram__node" cx={x} cy="70" r="2.6" />
+        </g>
+      ))}
+      <path className="diagram__trace" d="M24 70 C 55 70, 55 42, 86 42 S 117 70, 148 70" />
+      <path className="diagram__trace diagram__trace--faint" d="M148 70 C 179 70, 179 98, 210 98" />
+    </svg>
+  );
+}
+
+const PRODUCTS = [
+  {
+    num: '01',
+    name: 'James Peralta',
+    href: 'https://jamesperalta.com',
+    loop: 'Study, practise, apply — every week until the offer lands.',
+    body:
+      'Interview preparation that compounds across learning, mock interviews, resume work, and applications, instead of resetting every session.',
+    status: 'Live',
+    statusClass: 'status--live',
+    Diagram: DiagramPractice,
+  },
+  {
+    num: '02',
+    name: 'UFC Calendar',
+    href: 'https://ufccalendar.tech',
+    loop: 'Check the card, follow the night, look up the result.',
+    body:
+      'Fast, trustworthy access to UFC fights, results, and stats — the same lookup, thousands of times, done properly once.',
+    status: 'Live',
+    statusClass: 'status--live',
+    Diagram: DiagramCalendar,
+  },
+  {
+    num: '03',
+    name: 'Agent Fleet',
+    href: null,
+    loop: 'The recurring operational work behind running a company.',
+    body:
+      'An exploration into reusable, role-specific business agents for repetitive operational work. Scope, autonomy, and viability are still being tested — nothing is being sold.',
+    status: 'In development',
+    statusClass: 'status--dev',
+    Diagram: DiagramFleet,
+  },
+];
+
 export default function Home() {
   return (
-    <main>
-      {/* ── Hero ─────────────────────────────────────────────────── */}
+    <main id="main">
+      {/* ── Hero ───────────────────────────────────────────────── */}
       <section className="hero" aria-labelledby="hero-headline">
-        <div className="hero__reg" aria-hidden="true">
-          <span className="label">Independent product company</span>
-          <span className="reg-mark" />
-          <span className="reg-mark" />
+        <div className="hero__canvas">
+          <LoopField />
+          <div className="hero__veil" aria-hidden="true" />
         </div>
-        <div className="container hero__content">
-          <p className="hero__mark">Castleridge</p>
+
+        <div className="hero__frame" aria-hidden="true">
+          <span className="hero__reg hero__reg--tl" />
+          <span className="hero__reg hero__reg--tr" />
+          <span className="hero__reg hero__reg--bl" />
+          <span className="hero__reg hero__reg--br" />
+        </div>
+
+        <div className="hero__inner container">
+          <p className="hero__mark">
+            Castleridge<span className="hero__mark-sub"> Labs</span>
+          </p>
           <h1 className="hero__headline" id="hero-headline">
-            Software for the things people do again and again.
+            Software for the things people do
+            <span className="hero__headline-em"> again and again.</span>
           </h1>
           <p className="hero__sub">
             Focused products that turn repeated work into reliable systems.
           </p>
           <div className="hero__actions">
             <a className="button button--primary" href="#portfolio">
-              Explore our products
+              See the products
             </a>
-            <a className="button button--quiet" href="#about">
-              About Castleridge
+            <a className="button button--quiet" href="#thesis">
+              How we work
             </a>
           </div>
         </div>
-        <div className="hero__rule" aria-hidden="true" />
-      </section>
 
-      {/* ── Thesis ───────────────────────────────────────────────── */}
-      <section className="thesis" id="about" aria-labelledby="thesis-heading">
-        <div className="container">
-          <h2 className="label" id="thesis-heading">About</h2>
-          <p className="thesis__body" style={{ marginTop: '2rem' }}>
-            Repeated work deserves better than{' '}
-            <em>workarounds.</em> We identify the workflows people
-            return to daily, weekly, without fail — and build the
-            smallest complete product that handles them well. Each
-            live product runs in production and teaches us something
-            we carry into the next.
-          </p>
+        <div className="hero__meta" aria-hidden="true">
+          <span>FIG. 01 — SIGNALS SETTLING INTO LOOPS</span>
+          <span>INDEPENDENT PRODUCT COMPANY</span>
         </div>
       </section>
 
-      {/* ── Products ─────────────────────────────────────────────── */}
-      <section className="products" id="portfolio" aria-labelledby="products-heading">
+      {/* ── Thesis / transformation ─────────────────────────────── */}
+      <section className="thesis" id="thesis" aria-labelledby="thesis-heading">
         <div className="container">
-          <header className="products__header">
-            <h2 className="label" id="products-heading">Portfolio</h2>
-          </header>
-          <ul className="products__list">
-            {/* James Peralta */}
-            <li className="product-item">
-              <span className="product-item__num label">01</span>
-              <div className="product-item__body">
-                <h3>
-                  <a
-                    href="https://jamesperalta.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="product-item__name"
-                  >
-                    James Peralta
-                  </a>
-                </h3>
-                <p className="product-item__desc">
-                  Interview preparation that compounds across learning,
-                  mock interviews, resume work, and applications.
-                </p>
-              </div>
-              <span className="product-item__status status--live">Live</span>
-            </li>
+          <Reveal as="header" className="section-head">
+            <h2 className="label" id="thesis-heading">
+              The thesis
+            </h2>
+          </Reveal>
 
-            {/* UFC Calendar */}
-            <li className="product-item">
-              <span className="product-item__num label">02</span>
-              <div className="product-item__body">
-                <h3>
-                  <a
-                    href="https://ufccalendar.tech"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="product-item__name"
-                  >
-                    UFC Calendar
-                  </a>
-                </h3>
-                <p className="product-item__desc">
-                  Fast, trustworthy access to UFC fights, results, and stats.
-                </p>
-              </div>
-              <span className="product-item__status status--live">Live</span>
-            </li>
+          <Reveal className="thesis__lede" delay={60}>
+            <p>
+              Most work is not new. It repeats — daily, weekly, without fail —
+              and is held together by memory, spreadsheets, and workarounds. We
+              find those loops and build the smallest complete product that
+              makes them dependable.
+            </p>
+          </Reveal>
 
-            {/* Agent Fleet */}
-            <li className="product-item">
-              <span className="product-item__num label">03</span>
-              <div className="product-item__body">
-                <h3 className="product-item__name">Agent Fleet</h3>
-                <p className="product-item__desc">
-                  Reusable role-specific business agents that handle the
-                  recurring work of operating a company — so teams can focus
-                  on the parts that actually require judgment.
-                </p>
-              </div>
-              <span className="product-item__status status--dev">In development</span>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      {/* ── Method ───────────────────────────────────────────────── */}
-      <section className="method" aria-labelledby="method-heading">
-        <div className="method__loop-line" aria-hidden="true" />
-        <div className="container">
-          <header className="method__header">
-            <h2 className="label" id="method-heading">Method</h2>
-          </header>
-          <ol className="method__steps" aria-label="How we work">
-            <li className="method__step">
-              <p className="method__step-num">— 01</p>
-              <h3 className="method__step-title">Observe</h3>
-              <p className="method__step-body">
-                Find the repeated workflow — the thing people do every day,
-                every week, that still has no good tool.
-              </p>
-            </li>
-            <li className="method__step">
-              <p className="method__step-num">— 02</p>
-              <h3 className="method__step-title">Build</h3>
-              <p className="method__step-body">
-                Make the smallest complete product. No speculative features.
-                Just what the workflow actually needs.
-              </p>
-            </li>
-            <li className="method__step">
-              <p className="method__step-num">— 03</p>
-              <h3 className="method__step-title">Operate</h3>
-              <p className="method__step-body">
-                Ship it. Run it in production. Learn what matters
-                from real use, not assumptions.
-              </p>
-            </li>
-            <li className="method__step">
-              <p className="method__step-num">— 04</p>
-              <h3 className="method__step-title">Carry forward</h3>
-              <p className="method__step-body">
-                Every product teaches something. Infrastructure,
-                patterns, judgment — all of it transfers to the next.
-              </p>
-            </li>
+          <ol className="transform" aria-label="How repeated work becomes a system">
+            {[
+              ['Noise', 'The same job done a slightly different way each time.'],
+              ['Pattern', 'The shape of the loop becomes visible and repeatable.'],
+              ['System', 'A product runs the loop the same way, every time.'],
+              ['Compound', 'What it teaches carries into the next product.'],
+            ].map(([title, body], i) => (
+              <Reveal as="li" key={title} className="transform__step" delay={i * 80}>
+                <span className="transform__num label">{`0${i + 1}`}</span>
+                <span className="transform__bar" aria-hidden="true">
+                  <span
+                    className="transform__bar-fill"
+                    style={{ '--fill': `${25 * (i + 1)}%` } as CSSProperties}
+                  />
+                </span>
+                <h3 className="transform__title">{title}</h3>
+                <p className="transform__body">{body}</p>
+              </Reveal>
+            ))}
           </ol>
         </div>
       </section>
 
-      {/* ── Principles ───────────────────────────────────────────── */}
-      <section className="principles" aria-labelledby="principles-heading">
+      {/* ── Products ────────────────────────────────────────────── */}
+      <section className="products" id="portfolio" aria-labelledby="products-heading">
         <div className="container">
-          <header className="principles__header">
-            <h2 className="label" id="principles-heading">Principles</h2>
-          </header>
-          <ul className="principles__list">
-            {[
-              ['01', 'Products ship. Half-finished software teaches nothing.'],
-              ['02', 'Scope is a decision. Every feature we skip is something we chose not to get wrong.'],
-              ['03', 'Repeated work is the signal. If someone does it twice a week, it deserves to be solved properly.'],
-              ['04', 'One product informs the next. We do not start over — we compound.'],
-            ].map(([num, text]) => (
-              <li key={num} className="principle-item">
-                <span className="principle-item__num label">{num}</span>
-                <p className="principle-item__text">{text}</p>
-              </li>
+          <Reveal as="header" className="section-head">
+            <h2 className="label" id="products-heading">
+              Products
+            </h2>
+            <p className="section-head__note">Each one is a loop we decided to own.</p>
+          </Reveal>
+
+          <ul className="products__list">
+            {PRODUCTS.map(({ num, name, href, loop, body, status, statusClass, Diagram }, i) => (
+              <Reveal as="li" key={num} className="product" delay={i * 90}>
+                <article className="product__inner">
+                  <div className="product__figure">
+                    <Diagram />
+                    <span className="product__figure-label label" aria-hidden="true">
+                      {`FIG. 0${i + 2}`}
+                    </span>
+                  </div>
+
+                  <div className="product__body">
+                    <div className="product__top">
+                      <span className="product__num label">{num}</span>
+                      <span className={`product__status ${statusClass}`}>{status}</span>
+                    </div>
+
+                    <h3 className="product__name">
+                      {href ? (
+                        <a href={href} target="_blank" rel="noopener noreferrer">
+                          {name}
+                          <span className="product__arrow" aria-hidden="true">
+                            ↗
+                          </span>
+                        </a>
+                      ) : (
+                        name
+                      )}
+                    </h3>
+
+                    <p className="product__loop">
+                      <span className="label">The loop</span>
+                      {loop}
+                    </p>
+                    <p className="product__desc">{body}</p>
+                  </div>
+                </article>
+              </Reveal>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* ── Footer ───────────────────────────────────────────────── */}
+      {/* ── Method / philosophy ─────────────────────────────────── */}
+      <section className="method" aria-labelledby="method-heading">
+        <div className="container">
+          <Reveal as="header" className="section-head">
+            <h2 className="label" id="method-heading">
+              How we operate
+            </h2>
+          </Reveal>
+
+          <ul className="method__list">
+            {[
+              ['Ship it', 'Half-finished software teaches nothing. Products go live and run in production.'],
+              ['Scope is a decision', 'Every feature we skip is something we chose not to get wrong.'],
+              ['Repetition is the signal', 'If someone does it twice a week, it deserves to be solved properly.'],
+              ['Models are infrastructure', 'The durable advantage is owning the workflow, not the model behind it.'],
+            ].map(([title, body], i) => (
+              <Reveal as="li" key={title} className="method__item" delay={i * 70}>
+                <h3 className="method__title">{title}</h3>
+                <p className="method__body">{body}</p>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ── Invitation ──────────────────────────────────────────── */}
+      <section className="invite" aria-labelledby="invite-heading">
+        <div className="container">
+          <Reveal>
+            <h2 className="invite__headline" id="invite-heading">
+              If you do it again tomorrow, it should not feel new.
+            </h2>
+            <p className="invite__body">
+              Castleridge is an independent product company. The work is public —
+              the products are live, and the code we open is on GitHub.
+            </p>
+            <div className="invite__actions">
+              <a
+                className="button button--primary"
+                href="https://github.com/Castleridge-Labs"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Castleridge on GitHub ↗
+              </a>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       <footer className="footer" role="contentinfo">
         <div className="container footer__inner">
           <span className="footer__mark">Castleridge Labs</span>
-          <a
-            href="https://github.com/Castleridge-Labs"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="footer__contact"
-          >
-            GitHub ↗
-          </a>
+          <span className="footer__note label">Independent product company</span>
         </div>
       </footer>
     </main>
