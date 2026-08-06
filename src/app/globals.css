@@ -346,190 +346,429 @@ img, svg, canvas {
   color: var(--bone-dim);
 }
 
-/* ═══ PRODUCTS ════════════════════════════════════════════════════ */
+/* ═══ CHAPTERS (product stories) ══════════════════════════════════
 
-.products {
-  padding-block: 8rem;
-  background: var(--graphite-850);
-  border-top: 1px solid var(--rule);
+   Each chapter opens its own aperture: the parent graphite ground gives way
+   to a colour world borrowed from the product itself. Screenshots are treated
+   as plates pinned into a field journal — clipped open on reveal, registered
+   with figure numbers, captioned with the domain they were taken from.
+   ═══════════════════════════════════════════════════════════════ */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
-.products__list {
+.hero__index {
   list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 3.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  max-width: 40rem;
+}
+
+.hero__index-item a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--rule);
+  transition: border-color 0.35s var(--ease), background 0.35s var(--ease),
+    transform 0.35s var(--ease);
+}
+
+.hero__index-item a:hover {
+  border-color: rgba(232, 132, 54, 0.5);
+  background: rgba(232, 132, 54, 0.07);
+  transform: translateY(-2px);
+}
+
+.hero__index-num { font-size: 0.58rem; }
+
+.hero__index-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+}
+
+.hero__index-domain {
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  color: var(--bone-faint);
+}
+
+/* ── chapter shell ──────────────────────────────────────────────── */
+
+.chapter {
+  position: relative;
+  padding-block: 9rem;
+  overflow: hidden;
+  border-top: 1px solid var(--rule);
+  background: var(--chapter-ground, var(--graphite-850));
+  color: var(--chapter-ink, var(--bone));
+  transition: background 0.6s var(--ease);
+}
+
+.chapter__rule {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--chapter-field, none);
+  opacity: 0.9;
+}
+
+.chapter__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 4.5rem;
+  align-items: start;
+}
+
+.chapter:nth-of-type(even) .chapter__grid {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+}
+
+.chapter:nth-of-type(even) .chapter__evidence { order: -1; }
+
+/* ── chapter identity: James Peralta — warm paper / green ───────── */
+
+.chapter--peralta {
+  --chapter-ground: #f3efe6;
+  --chapter-ink: #14161a;
+  --chapter-dim: #4d5259;
+  --chapter-faint: #7f858d;
+  --chapter-accent: #1f8a4c;
+  --chapter-accent-soft: rgba(31, 138, 76, 0.14);
+  --chapter-rule: rgba(20, 22, 26, 0.14);
+  --chapter-field:
+    radial-gradient(70% 55% at 82% 12%, rgba(31, 138, 76, 0.1), transparent 70%),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(20, 22, 26, 0.045) 0 1px,
+      transparent 1px 34px
+    );
+}
+
+/* ── chapter identity: UFC Calendar — fight night black / red ───── */
+
+.chapter--ufc {
+  --chapter-ground: #08080a;
+  --chapter-ink: #f4f4f5;
+  --chapter-dim: #a3a3a8;
+  --chapter-faint: #6d6d74;
+  --chapter-accent: #e01b24;
+  --chapter-accent-soft: rgba(224, 27, 36, 0.16);
+  --chapter-rule: rgba(244, 244, 245, 0.14);
+  --chapter-field:
+    radial-gradient(58% 46% at 50% -4%, rgba(224, 27, 36, 0.24), transparent 72%),
+    radial-gradient(90% 70% at 50% 120%, rgba(224, 27, 36, 0.08), transparent 70%);
+}
+
+/* ── chapter lead column ────────────────────────────────────────── */
+
+.chapter__lead { position: relative; }
+
+.chapter__index {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--chapter-faint);
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--chapter-rule);
+}
+
+.chapter__status {
+  color: var(--chapter-accent);
+  border: 1px solid currentColor;
+  padding: 0.22rem 0.6rem;
+  font-size: 0.58rem;
+}
+
+.chapter__name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.3rem, 5.4vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-top: 1.75rem;
+}
+
+.chapter__quote {
+  margin-top: 1.5rem;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--chapter-accent);
+}
+
+.chapter__quote p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.4vw, 1.7rem);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.chapter__quote cite {
+  display: block;
+  margin-top: 0.6rem;
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--chapter-faint);
+}
+
+.chapter__standfirst {
+  margin-top: 1.75rem;
+  font-size: 0.95rem;
+  color: var(--chapter-ink);
+}
+
+.chapter__loop {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.5rem;
+  padding-block: 1.1rem;
+  border-block: 1px solid var(--chapter-rule);
+}
+
+.chapter__loop-step {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.75rem;
+  background: var(--chapter-accent-soft);
+  color: var(--chapter-ink);
+}
+
+.chapter__loop-step:not(:last-child) {
+  margin-right: 1.35rem;
+}
+
+.chapter__loop-step:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  top: 50%;
+  right: -1.15rem;
+  transform: translateY(-50%);
+  color: var(--chapter-accent);
+}
+
+.chapter__body,
+.chapter__observed {
+  margin-top: 1.35rem;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--chapter-dim);
+  max-width: 50ch;
+}
+
+.chapter__observed {
+  padding-left: 1rem;
+  border-left: 1px solid var(--chapter-rule);
+  font-size: 0.82rem;
+}
+
+.chapter__cta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-top: 2.25rem;
+  padding: 0.9rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: var(--chapter-accent);
+  color: #fff;
+  transition: transform 0.35s var(--ease), filter 0.35s var(--ease);
+}
+
+.chapter__cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+.chapter__cta-arrow { transition: transform 0.35s var(--ease); }
+.chapter__cta:hover .chapter__cta-arrow { transform: translate(3px, -3px); }
+
+.chapter__cta-domain {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: none;
+  opacity: 0.72;
+}
+
+.chapter__cta:focus-visible {
+  outline: 2px solid var(--chapter-ink);
+  outline-offset: 4px;
+}
+
+/* ── evidence plates ────────────────────────────────────────────── */
+
+.chapter__evidence {
   display: flex;
   flex-direction: column;
   gap: 2rem;
 }
 
-.product__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: 3rem;
-  align-items: center;
-  padding: 2.5rem;
-  border: 1px solid var(--rule);
-  background: linear-gradient(140deg, var(--graphite-800), var(--graphite-850) 60%);
-  transition: border-color 0.5s var(--ease), transform 0.5s var(--ease),
-    background 0.5s var(--ease);
-}
-
-.product:nth-child(even) .product__inner {
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-}
-
-.product:nth-child(even) .product__figure {
-  order: 2;
-}
-
-.product__inner:hover {
-  border-color: rgba(232, 132, 54, 0.45);
-  transform: translateY(-3px);
-  background: linear-gradient(140deg, var(--graphite-700), var(--graphite-800) 60%);
-}
-
-.product__figure {
+.plate__figure {
   position: relative;
-  padding: 1.25rem;
-  border: 1px solid var(--rule);
-  background: rgba(14, 14, 15, 0.55);
+  border: 1px solid var(--chapter-rule);
+  background: color-mix(in srgb, var(--chapter-ground) 88%, #000 12%);
+  padding: 0.75rem 0.75rem 0.5rem;
 }
 
-.product__figure-label {
-  position: absolute;
-  bottom: 0.5rem;
-  right: 0.75rem;
-  font-size: 0.55rem;
+.plate--detail .plate__figure {
+  margin-left: clamp(0rem, 6vw, 4rem);
 }
 
-.diagram {
+/* cinematic crop — the plate opens from a slit into the full capture */
+.plate__aperture {
+  display: block;
+  overflow: hidden;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1.1s var(--ease) 0.05s;
+}
+
+.reveal.is-reveal-ready:not(.is-revealed) .plate__aperture {
+  clip-path: inset(42% 0 42% 0);
+}
+
+.plate__img {
+  display: block;
   width: 100%;
   height: auto;
+  transform: scale(1.03);
+  transform-origin: center top;
+  transition: transform 1.2s var(--ease);
 }
 
-.diagram__grid line {
-  stroke: rgba(236, 231, 221, 0.08);
-  stroke-width: 1;
+.reveal.is-reveal-ready:not(.is-revealed) .plate__img {
+  transform: scale(1.12);
 }
 
-.diagram__ghost {
-  fill: none;
-  stroke: rgba(236, 231, 221, 0.16);
-  stroke-width: 1;
-  stroke-dasharray: 3 5;
+.plate__figure:hover .plate__img { transform: scale(1.05); }
+
+.plate--wide .plate__aperture {
+  max-height: 30rem;
 }
 
-.diagram__trace {
-  fill: none;
-  stroke: var(--copper-500);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-dasharray: 600;
-  stroke-dashoffset: 600;
-  transition: stroke-dashoffset 1.6s var(--ease) 0.2s;
+.plate__aperture--tight {
+  border: 1px solid var(--chapter-rule);
 }
 
-.diagram__trace--faint {
-  stroke: rgba(232, 132, 54, 0.45);
-  stroke-dasharray: 4 4;
-  stroke-dashoffset: 0;
-}
-
-.is-revealed .diagram__trace {
-  stroke-dashoffset: 0;
-}
-
-.diagram__node {
-  fill: var(--bone);
-  opacity: 0.85;
-}
-
-.diagram__card {
-  fill: rgba(236, 231, 221, 0.1);
-  stroke: rgba(236, 231, 221, 0.2);
-  stroke-width: 1;
-}
-
-.diagram__gate {
-  fill: none;
-  stroke: rgba(236, 231, 221, 0.28);
-  stroke-width: 1;
-}
-
-.diagram__gate--open {
-  stroke: var(--copper-500);
-  stroke-dasharray: 4 3;
-}
-
-.product__top {
+.plate__caption {
   display: flex;
-  align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: 1.5rem;
+  padding-top: 0.6rem;
+  font-size: 0.55rem;
+  color: var(--chapter-faint);
 }
 
-.product__status {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  padding: 0.3rem 0.7rem;
-  border: 1px solid currentColor;
+.plate__note {
+  margin-top: 0.35rem;
+  font-size: 0.76rem;
+  color: var(--chapter-dim);
 }
 
-.status--live { color: var(--copper-200); }
-.status--dev { color: var(--bone-faint); }
+/* ── workshop note ──────────────────────────────────────────────── */
 
-.product__name {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(1.9rem, 4vw, 2.9rem);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
+.workshop {
+  margin-top: 4rem;
+  padding: 1.75rem;
+  border: 1px dashed var(--rule-strong);
+  background: rgba(236, 231, 221, 0.03);
 }
 
-.product__name a {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  transition: color 0.35s var(--ease);
-}
+.workshop__label { color: var(--copper-200); }
 
-.product__name a:hover {
-  color: var(--copper-200);
-}
-
-.product__arrow {
-  font-size: 0.8em;
-  color: var(--bone-faint);
-  transition: transform 0.35s var(--ease), color 0.35s var(--ease);
-}
-
-.product__name a:hover .product__arrow {
-  transform: translate(3px, -3px);
-  color: var(--copper-500);
-}
-
-.product__loop {
-  margin-top: 1.5rem;
-  font-size: 0.9rem;
-  color: var(--bone);
-}
-
-.product__loop .label {
-  display: block;
-  margin-bottom: 0.4rem;
-  color: var(--copper-200);
-}
-
-.product__desc {
-  margin-top: 1rem;
-  font-size: 0.88rem;
+.workshop__body {
+  margin-top: 0.7rem;
+  font-size: 0.86rem;
   color: var(--bone-dim);
-  max-width: 52ch;
+  max-width: 62ch;
 }
+
+.workshop__body strong {
+  color: var(--bone);
+  font-weight: 500;
+}
+
+/* ── invite product cards ───────────────────────────────────────── */
+
+.invite__products {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 3rem;
+  text-align: left;
+}
+
+.invite__product a {
+  display: grid;
+  gap: 0.4rem;
+  height: 100%;
+  padding: 1.6rem;
+  border: 1px solid var(--rule);
+  background: rgba(236, 231, 221, 0.025);
+  transition: border-color 0.4s var(--ease), background 0.4s var(--ease),
+    transform 0.4s var(--ease);
+}
+
+.invite__product a:hover { transform: translateY(-3px); }
+
+.invite__product--peralta a:hover {
+  border-color: rgba(31, 138, 76, 0.65);
+  background: rgba(31, 138, 76, 0.09);
+}
+
+.invite__product--ufc a:hover {
+  border-color: rgba(224, 27, 36, 0.65);
+  background: rgba(224, 27, 36, 0.09);
+}
+
+.invite__product-name {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+}
+
+.invite__product-line {
+  font-size: 0.82rem;
+  color: var(--bone-dim);
+}
+
+.invite__product-domain {
+  margin-top: 0.5rem;
+  font-size: 0.58rem;
+  color: var(--bone-faint);
+}
+
+.invite__aside {
+  margin-top: 2.5rem;
+  display: flex;
+  justify-content: center;
+}
+
 
 /* ═══ METHOD ══════════════════════════════════════════════════════ */
 
@@ -629,16 +868,15 @@ img, svg, canvas {
     gap: 2rem;
   }
 
-  .product__inner,
-  .product:nth-child(even) .product__inner {
+  .chapter__grid,
+  .chapter:nth-of-type(even) .chapter__grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
-    padding: 1.75rem;
+    gap: 2.5rem;
   }
 
-  .product:nth-child(even) .product__figure {
-    order: 0;
-  }
+  .chapter:nth-of-type(even) .chapter__evidence { order: 0; }
+
+  .invite__products { grid-template-columns: minmax(0, 1fr); }
 
   .method__list {
     grid-template-columns: minmax(0, 1fr);
@@ -649,7 +887,8 @@ img, svg, canvas {
 @media (max-width: 560px) {
   :root { --gutter: 1.15rem; }
 
-  .thesis, .products, .method { padding-block: 5rem; }
+  .thesis, .method { padding-block: 5rem; }
+  .chapter { padding-block: 5rem; }
   .invite { padding-block: 6.5rem; }
 
   .transform { grid-template-columns: minmax(0, 1fr); }
@@ -684,6 +923,11 @@ img, svg, canvas {
   }
 
   .transform__bar-fill { transform: scaleX(1); }
-  .diagram__trace { stroke-dashoffset: 0; }
-  .button:hover, .product__inner:hover { transform: none; }
+  .button:hover { transform: none; }
+
+  .plate__aperture { clip-path: none !important; }
+  .plate__img { transform: none !important; }
+  .plate__figure:hover .plate__img { transform: none !important; }
+  .invite__product a:hover,
+  .hero__index-item a:hover { transform: none; }
 }

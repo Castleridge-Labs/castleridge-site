@@ -1,116 +1,93 @@
 import type { CSSProperties } from 'react';
+import Image from 'next/image';
 
 import LoopField from '@/components/LoopField';
 import Reveal from '@/components/Reveal';
 
-/* ── Product diagrams ─────────────────────────────────────────────────
-   Abstract system diagrams, not screenshots or mockups. They describe the
-   shape of each product's recurring loop without claiming UI we have not
-   shown. Decorative — labelled aria-hidden. */
+/* ═══════════════════════════════════════════════════════════════════════
+   Castleridge — Product Stories v3
 
-function DiagramPractice() {
-  return (
-    <svg viewBox="0 0 240 140" className="diagram" aria-hidden="true">
-      <path className="diagram__trace" d="M12 118 C 60 118, 62 78, 104 78 S 152 40, 196 40 L 228 26" />
-      <path className="diagram__ghost" d="M12 128 C 70 128, 74 104, 120 104 S 176 84, 228 78" />
-      {[
-        [12, 118],
-        [66, 106],
-        [104, 78],
-        [152, 58],
-        [196, 40],
-        [228, 26],
-      ].map(([cx, cy], i) => (
-        <circle key={cx} className="diagram__node" cx={cx} cy={cy} r={i === 5 ? 5 : 3.2} />
-      ))}
-      <g className="diagram__grid">
-        {[26, 54, 82, 110].map((y) => (
-          <line key={y} x1="4" y1={y} x2="236" y2={y} />
-        ))}
-      </g>
-    </svg>
-  );
-}
+   Editorial thesis: an industrial field journal. The parent brand holds a
+   graphite/bone/copper ground; each product chapter opens a sharply distinct
+   visual aperture and pins in real, publicly captured evidence of the live
+   product. Everything asserted below is visible on the public, logged-out
+   pages of the products themselves — no dashboards, no user data, no
+   authenticated surfaces, no invented metrics.
+   ═════════════════════════════════════════════════════════════════════ */
 
-function DiagramCalendar() {
-  return (
-    <svg viewBox="0 0 240 140" className="diagram" aria-hidden="true">
-      <g className="diagram__grid">
-        {[0, 1, 2, 3, 4, 5].map((i) => (
-          <line key={i} x1={20 + i * 40} y1="14" x2={20 + i * 40} y2="126" />
-        ))}
-      </g>
-      {[
-        [20, 44, 26],
-        [60, 62, 18],
-        [100, 34, 34],
-        [140, 70, 22],
-        [180, 50, 30],
-      ].map(([x, y, h]) => (
-        <rect key={x} className="diagram__card" x={x} y={y} width="30" height={h} rx="1.5" />
-      ))}
-      <path className="diagram__trace" d="M20 92 L 60 92 L 100 92 L 140 92 L 180 92 L 224 92" />
-      <circle className="diagram__node" cx="100" cy="92" r="5" />
-    </svg>
-  );
-}
+type Chapter = {
+  key: string;
+  index: string;
+  name: string;
+  href: string;
+  domain: string;
+  /** verbatim public headline from the product's own landing page */
+  headline: string;
+  standfirst: string;
+  loop: string[];
+  body: string;
+  observed: string;
+  hero: { src: string; alt: string; width: number; height: number };
+  detail: { src: string; alt: string; width: number; height: number; caption: string };
+  plates: [string, string];
+};
 
-function DiagramFleet() {
-  return (
-    <svg viewBox="0 0 240 140" className="diagram" aria-hidden="true">
-      <path className="diagram__ghost" d="M24 70 H 210" />
-      {[24, 86, 148, 210].map((x, i) => (
-        <g key={x}>
-          <rect
-            className={i === 3 ? 'diagram__gate diagram__gate--open' : 'diagram__gate'}
-            x={x - 11}
-            y="56"
-            width="22"
-            height="28"
-            rx="1.5"
-          />
-          <circle className="diagram__node" cx={x} cy="70" r="2.6" />
-        </g>
-      ))}
-      <path className="diagram__trace" d="M24 70 C 55 70, 55 42, 86 42 S 117 70, 148 70" />
-      <path className="diagram__trace diagram__trace--faint" d="M148 70 C 179 70, 179 98, 210 98" />
-    </svg>
-  );
-}
-
-const PRODUCTS = [
+const CHAPTERS: Chapter[] = [
   {
-    num: '01',
+    key: 'peralta',
+    index: '01',
     name: 'James Peralta',
     href: 'https://jamesperalta.com',
-    loop: 'Study, practise, apply — every week until the offer lands.',
+    domain: 'jamesperalta.com',
+    headline: 'Make the hard part familiar.',
+    standfirst: 'Interview preparation that compounds instead of resetting.',
+    loop: ['Learn', 'Teach', 'Interview', 'Apply'],
     body:
-      'Interview preparation that compounds across learning, mock interviews, resume work, and applications, instead of resetting every session.',
-    status: 'Live',
-    statusClass: 'status--live',
-    Diagram: DiagramPractice,
+      'Interview prep normally starts from zero every session — new notes, new questions, no memory of what went wrong last time. The product turns that into one continuous loop: study a concept, explain it back, rehearse it under interview conditions, then carry the same context into the application.',
+    observed:
+      'The public site organises the entire product around four moves — Learn, Teach, Interview, Apply — and leads with a single promise: repetition is what makes difficulty ordinary.',
+    hero: {
+      src: '/product-captures/james-peralta-hero.jpg',
+      alt: 'The public jamesperalta.com landing page: a warm off-white layout with the headline “Make the hard part familiar.” and Learn, Teach, Interview and Apply navigation.',
+      width: 1600,
+      height: 724,
+    },
+    detail: {
+      src: '/product-captures/james-peralta-detail.jpg',
+      alt: 'Close crop of the jamesperalta.com hero showing the eyebrow “Interview preparation that compounds”, the headline, and the “Start practicing” and “See it work” buttons.',
+      width: 1200,
+      height: 500,
+      caption: 'Entry point — the loop begins with a single practice session.',
+    },
+    plates: ['FIG. 02 — LANDING SURFACE', 'FIG. 03 — ENTRY DETAIL'],
   },
   {
-    num: '02',
+    key: 'ufc',
+    index: '02',
     name: 'UFC Calendar',
     href: 'https://ufccalendar.tech',
-    loop: 'Check the card, follow the night, look up the result.',
+    domain: 'ufccalendar.tech',
+    headline: 'Never miss a fight again.',
+    standfirst: 'The fight-night lookup, done properly once.',
+    loop: ['Card', 'Night', 'Result'],
     body:
-      'Fast, trustworthy access to UFC fights, results, and stats — the same lookup, thousands of times, done properly once.',
-    status: 'Live',
-    statusClass: 'status--live',
-    Diagram: DiagramCalendar,
-  },
-  {
-    num: '03',
-    name: 'Agent Fleet',
-    href: null,
-    loop: 'The recurring operational work behind running a company.',
-    body:
-      'An exploration into reusable, role-specific business agents for repetitive operational work. Scope, autonomy, and viability are still being tested — nothing is being sold.',
-    status: 'In development',
-    statusClass: 'status--dev',
-    Diagram: DiagramFleet,
+      'Checking when a card starts, which fights are on the main card, and what happened afterwards is a lookup people repeat every few weeks — usually across three unreliable sources. This is that lookup collapsed into one browser-native surface that sits where the fan already is.',
+    observed:
+      'Shipped as a browser extension rather than another destination site: the schedule appears in the tab you already have open, with the main card and prelims split the way fans actually read them.',
+    hero: {
+      src: '/product-captures/ufc-calendar-hero.jpg',
+      alt: 'The public ufccalendar.tech landing page: a black layout with the headline “Never miss a fight again” and a preview of the browser extension below it.',
+      width: 1440,
+      height: 1000,
+    },
+    detail: {
+      src: '/product-captures/ufc-calendar-detail.jpg',
+      alt: 'Close crop of the UFC Calendar browser extension panel showing an event strip of upcoming UFC Fight Night cards with a date and Main Card and Prelims tabs.',
+      width: 1000,
+      height: 240,
+      caption: 'The lookup, in-tab — event strip, start time, main card and prelims.',
+    },
+    plates: ['FIG. 04 — LANDING SURFACE', 'FIG. 05 — EXTENSION DETAIL'],
   },
 ];
 
@@ -140,16 +117,29 @@ export default function Home() {
             <span className="hero__headline-em"> again and again.</span>
           </h1>
           <p className="hero__sub">
-            Focused products that turn repeated work into reliable systems.
+            We build narrow products that close one recurring loop completely —
+            and then we ship them.
           </p>
           <div className="hero__actions">
-            <a className="button button--primary" href="#portfolio">
-              See the products
+            <a className="button button--primary" href="#chapters">
+              Explore the products
             </a>
             <a className="button button--quiet" href="#thesis">
-              How we work
+              What we build
             </a>
           </div>
+
+          <ul className="hero__index" aria-label="Live products">
+            {CHAPTERS.map((chapter) => (
+              <li key={chapter.key} className="hero__index-item">
+                <a href={`#${chapter.key}`}>
+                  <span className="hero__index-num label">{chapter.index}</span>
+                  <span className="hero__index-name">{chapter.name}</span>
+                  <span className="hero__index-domain">{chapter.domain}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="hero__meta" aria-hidden="true">
@@ -158,21 +148,22 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Thesis / transformation ─────────────────────────────── */}
+      {/* ── Operating thesis ────────────────────────────────────── */}
       <section className="thesis" id="thesis" aria-labelledby="thesis-heading">
         <div className="container">
           <Reveal as="header" className="section-head">
             <h2 className="label" id="thesis-heading">
-              The thesis
+              Operating thesis
             </h2>
+            <p className="section-head__note">Applied products, not a platform.</p>
           </Reveal>
 
           <Reveal className="thesis__lede" delay={60}>
             <p>
-              Most work is not new. It repeats — daily, weekly, without fail —
-              and is held together by memory, spreadsheets, and workarounds. We
-              find those loops and build the smallest complete product that
-              makes them dependable.
+              Most work is not new. It repeats — weekly, without fail — and is
+              held together by memory, tabs, and workarounds. We pick one of
+              those loops, build the smallest complete product that closes it,
+              and put it in front of real users.
             </p>
           </Reveal>
 
@@ -180,7 +171,7 @@ export default function Home() {
             {[
               ['Noise', 'The same job done a slightly different way each time.'],
               ['Pattern', 'The shape of the loop becomes visible and repeatable.'],
-              ['System', 'A product runs the loop the same way, every time.'],
+              ['System', 'A shipped product runs the loop the same way, every time.'],
               ['Compound', 'What it teaches carries into the next product.'],
             ].map(([title, body], i) => (
               <Reveal as="li" key={title} className="transform__step" delay={i * 80}>
@@ -199,74 +190,137 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Products ────────────────────────────────────────────── */}
-      <section className="products" id="portfolio" aria-labelledby="products-heading">
-        <div className="container">
-          <Reveal as="header" className="section-head">
-            <h2 className="label" id="products-heading">
-              Products
-            </h2>
-            <p className="section-head__note">Each one is a loop we decided to own.</p>
-          </Reveal>
+      {/* ── Product chapters ────────────────────────────────────── */}
+      <div id="chapters">
+        <h2 className="sr-only">Products</h2>
 
-          <ul className="products__list">
-            {PRODUCTS.map(({ num, name, href, loop, body, status, statusClass, Diagram }, i) => (
-              <Reveal as="li" key={num} className="product" delay={i * 90}>
-                <article className="product__inner">
-                  <div className="product__figure">
-                    <Diagram />
-                    <span className="product__figure-label label" aria-hidden="true">
-                      {`FIG. 0${i + 2}`}
-                    </span>
-                  </div>
+        {CHAPTERS.map((chapter, i) => (
+          <section
+            key={chapter.key}
+            id={chapter.key}
+            className={`chapter chapter--${chapter.key}`}
+            aria-labelledby={`${chapter.key}-name`}
+          >
+            <div className="chapter__rule" aria-hidden="true" />
 
-                  <div className="product__body">
-                    <div className="product__top">
-                      <span className="product__num label">{num}</span>
-                      <span className={`product__status ${statusClass}`}>{status}</span>
-                    </div>
+            <div className="container chapter__grid">
+              <Reveal className="chapter__lead">
+                <p className="chapter__index label">
+                  <span>Chapter {chapter.index}</span>
+                  <span className="chapter__status">Live</span>
+                </p>
 
-                    <h3 className="product__name">
-                      {href ? (
-                        <a href={href} target="_blank" rel="noopener noreferrer">
-                          {name}
-                          <span className="product__arrow" aria-hidden="true">
-                            ↗
-                          </span>
-                        </a>
-                      ) : (
-                        name
-                      )}
-                    </h3>
+                <h3 className="chapter__name" id={`${chapter.key}-name`}>
+                  {chapter.name}
+                </h3>
 
-                    <p className="product__loop">
-                      <span className="label">The loop</span>
-                      {loop}
-                    </p>
-                    <p className="product__desc">{body}</p>
-                  </div>
-                </article>
+                <blockquote className="chapter__quote">
+                  <p>{chapter.headline}</p>
+                  <cite>Stated on {chapter.domain}</cite>
+                </blockquote>
+
+                <p className="chapter__standfirst">{chapter.standfirst}</p>
+
+                <ol className="chapter__loop" aria-label={`${chapter.name} loop`}>
+                  {chapter.loop.map((step) => (
+                    <li key={step} className="chapter__loop-step">
+                      {step}
+                    </li>
+                  ))}
+                </ol>
+
+                <p className="chapter__body">{chapter.body}</p>
+                <p className="chapter__observed">{chapter.observed}</p>
+
+                <a
+                  className="chapter__cta"
+                  href={chapter.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Open {chapter.name}</span>
+                  <span className="chapter__cta-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                  <span className="chapter__cta-domain">{chapter.domain}</span>
+                </a>
               </Reveal>
-            ))}
-          </ul>
-        </div>
-      </section>
 
-      {/* ── Method / philosophy ─────────────────────────────────── */}
+              <div className="chapter__evidence">
+                <Reveal className="plate plate--wide" delay={80}>
+                  <figure className="plate__figure">
+                    <span className="plate__aperture">
+                      <Image
+                        className="plate__img"
+                        src={chapter.hero.src}
+                        alt={chapter.hero.alt}
+                        width={chapter.hero.width}
+                        height={chapter.hero.height}
+                        sizes="(max-width: 900px) 100vw, 55vw"
+                        priority={i === 0}
+                      />
+                    </span>
+                    <figcaption className="plate__caption label">
+                      <span>{chapter.plates[0]}</span>
+                      <span>{chapter.domain}</span>
+                    </figcaption>
+                  </figure>
+                </Reveal>
+
+                <Reveal className="plate plate--detail" delay={160}>
+                  <figure className="plate__figure">
+                    <span className="plate__aperture plate__aperture--tight">
+                      <Image
+                        className="plate__img"
+                        src={chapter.detail.src}
+                        alt={chapter.detail.alt}
+                        width={chapter.detail.width}
+                        height={chapter.detail.height}
+                        sizes="(max-width: 900px) 100vw, 45vw"
+                      />
+                    </span>
+                    <figcaption className="plate__caption label">
+                      <span>{chapter.plates[1]}</span>
+                    </figcaption>
+                    <p className="plate__note">{chapter.detail.caption}</p>
+                  </figure>
+                </Reveal>
+              </div>
+            </div>
+          </section>
+        ))}
+      </div>
+
+      {/* ── Method / connective tissue ──────────────────────────── */}
       <section className="method" aria-labelledby="method-heading">
         <div className="container">
           <Reveal as="header" className="section-head">
             <h2 className="label" id="method-heading">
-              How we operate
+              The connective tissue
             </h2>
+            <p className="section-head__note">
+              Two products, one method — and the next loop already in the workshop.
+            </p>
           </Reveal>
 
           <ul className="method__list">
             {[
-              ['Ship it', 'Half-finished software teaches nothing. Products go live and run in production.'],
-              ['Scope is a decision', 'Every feature we skip is something we chose not to get wrong.'],
-              ['Repetition is the signal', 'If someone does it twice a week, it deserves to be solved properly.'],
-              ['Models are infrastructure', 'The durable advantage is owning the workflow, not the model behind it.'],
+              [
+                'One loop, closed end to end',
+                'A product earns its place by finishing a loop, not by covering a category. Learn → Teach → Interview → Apply. Card → Night → Result.',
+              ],
+              [
+                'Meet the loop where it happens',
+                'Interview prep lives on a study surface. A fight lookup lives in the browser tab. The shape of the product follows the shape of the habit.',
+              ],
+              [
+                'Scope is a decision',
+                'Every feature we skip is something we chose not to get wrong. Narrow is the strategy, not a limitation.',
+              ],
+              [
+                'Models are infrastructure',
+                'We are not an AI lab. The durable advantage is owning the workflow — the model underneath is a component we can swap.',
+              ],
             ].map(([title, body], i) => (
               <Reveal as="li" key={title} className="method__item" delay={i * 70}>
                 <h3 className="method__title">{title}</h3>
@@ -274,10 +328,20 @@ export default function Home() {
               </Reveal>
             ))}
           </ul>
+
+          <Reveal className="workshop" delay={80}>
+            <p className="workshop__label label">In the workshop</p>
+            <p className="workshop__body">
+              <strong>Agent Fleet</strong> — an exploration into reusable,
+              role-specific agents for recurring operational work. Scope,
+              autonomy, and viability are still being tested. Nothing is being
+              sold, and there is nothing public to show yet.
+            </p>
+          </Reveal>
         </div>
       </section>
 
-      {/* ── Invitation ──────────────────────────────────────────── */}
+      {/* ── Final CTA ───────────────────────────────────────────── */}
       <section className="invite" aria-labelledby="invite-heading">
         <div className="container">
           <Reveal>
@@ -285,19 +349,40 @@ export default function Home() {
               If you do it again tomorrow, it should not feel new.
             </h2>
             <p className="invite__body">
-              Castleridge is an independent product company. The work is public —
-              the products are live, and the code we open is on GitHub.
+              The clearest way to understand Castleridge is to use what we
+              shipped. Both products are live and public.
             </p>
-            <div className="invite__actions">
-              <a
-                className="button button--primary"
-                href="https://github.com/Castleridge-Labs"
-                target="_blank"
-                rel="noopener noreferrer"
+          </Reveal>
+
+          <ul className="invite__products" aria-label="Live products">
+            {CHAPTERS.map((chapter, i) => (
+              <Reveal
+                as="li"
+                key={chapter.key}
+                className={`invite__product invite__product--${chapter.key}`}
+                delay={80 + i * 90}
               >
-                Castleridge on GitHub ↗
-              </a>
-            </div>
+                <a href={chapter.href} target="_blank" rel="noopener noreferrer">
+                  <span className="invite__product-num label">{chapter.index}</span>
+                  <span className="invite__product-name">{chapter.name}</span>
+                  <span className="invite__product-line">{chapter.standfirst}</span>
+                  <span className="invite__product-domain label">
+                    {chapter.domain} <span aria-hidden="true">↗</span>
+                  </span>
+                </a>
+              </Reveal>
+            ))}
+          </ul>
+
+          <Reveal className="invite__aside" delay={240}>
+            <a
+              className="button button--quiet"
+              href="https://github.com/Castleridge-Labs"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Castleridge on GitHub ↗
+            </a>
           </Reveal>
         </div>
       </section>
