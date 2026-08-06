@@ -16,19 +16,19 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Castleridge — Software for the things people do again and again.',
+  title: 'Castleridge Labs — AI research and software studio.',
   description:
-    'Castleridge Labs builds focused software products that turn repeated work into reliable systems.',
+    'Castleridge Labs researches recurring work by building focused software products around it.',
   openGraph: {
-    title: 'Castleridge',
-    description: 'Software for the things people do again and again.',
-    siteName: 'Castleridge',
+    title: 'Castleridge Labs',
+    description: 'AI research and software studio.',
+    siteName: 'Castleridge Labs',
     type: 'website',
   },
   twitter: {
     card: 'summary',
-    title: 'Castleridge',
-    description: 'Software for the things people do again and again.',
+    title: 'Castleridge Labs',
+    description: 'AI research and software studio.',
   },
   robots: {
     index: true,
