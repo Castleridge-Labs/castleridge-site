@@ -21,6 +21,7 @@ type Chapter = {
   name: string;
   href: string;
   domain: string;
+  outcome: string;
   /** verbatim public headline from the product's own landing page */
   headline: string;
   standfirst: string;
@@ -39,6 +40,7 @@ const CHAPTERS: Chapter[] = [
     name: 'James Peralta',
     href: 'https://jamesperalta.com',
     domain: 'jamesperalta.com',
+    outcome: 'Make software interviews feel familiar.',
     headline: 'Make the hard part familiar.',
     standfirst: 'Interview preparation that compounds instead of resetting.',
     loop: ['Learn', 'Teach', 'Interview', 'Apply'],
@@ -48,18 +50,18 @@ const CHAPTERS: Chapter[] = [
       'The public site organises the entire product around four moves — Learn, Teach, Interview, Apply — and leads with a single promise: repetition is what makes difficulty ordinary.',
     hero: {
       src: '/product-captures/james-peralta-hero.jpg',
-      alt: 'The public jamesperalta.com landing page: a warm off-white layout with the headline “Make the hard part familiar.” and Learn, Teach, Interview and Apply navigation.',
-      width: 1600,
-      height: 724,
+      alt: 'The public jamesperalta.com landing page with the headline “Make the hard part familiar”, practice actions, and a candidate rehearsing at a laptop.',
+      width: 1920,
+      height: 813,
     },
     detail: {
       src: '/product-captures/james-peralta-detail.jpg',
-      alt: 'Close crop of the jamesperalta.com hero showing the eyebrow “Interview preparation that compounds”, the headline, and the “Start practicing” and “See it work” buttons.',
-      width: 1200,
-      height: 500,
-      caption: 'Entry point — the loop begins with a single practice session.',
+      alt: 'The James Peralta live sample interview: a conversation between interviewer and candidate beside a Python editor.',
+      width: 1920,
+      height: 877,
+      caption: 'The product in motion — reasoning, follow-ups, and code in one interview surface.',
     },
-    plates: ['FIG. 02 — LANDING SURFACE', 'FIG. 03 — ENTRY DETAIL'],
+    plates: ['FIG. 02 — PRODUCT PROMISE', 'FIG. 03 — INTERVIEW SURFACE'],
   },
   {
     key: 'ufc',
@@ -67,6 +69,7 @@ const CHAPTERS: Chapter[] = [
     name: 'UFC Calendar',
     href: 'https://ufccalendar.tech',
     domain: 'ufccalendar.tech',
+    outcome: 'Never miss a fight.',
     headline: 'Never miss a fight again.',
     standfirst: 'The fight-night lookup, done properly once.',
     loop: ['Card', 'Night', 'Result'],
@@ -76,18 +79,18 @@ const CHAPTERS: Chapter[] = [
       'Shipped as a browser extension rather than another destination site: the schedule appears in the tab you already have open, with the main card and prelims split the way fans actually read them.',
     hero: {
       src: '/product-captures/ufc-calendar-hero.jpg',
-      alt: 'The public ufccalendar.tech landing page: a black layout with the headline “Never miss a fight again” and a preview of the browser extension below it.',
-      width: 1440,
-      height: 1000,
+      alt: 'The public ufccalendar.tech landing page with the headline “Never miss a fight again”, user proof, and the browser extension entering the frame.',
+      width: 1920,
+      height: 869,
     },
     detail: {
       src: '/product-captures/ufc-calendar-detail.jpg',
-      alt: 'Close crop of the UFC Calendar browser extension panel showing an event strip of upcoming UFC Fight Night cards with a date and Main Card and Prelims tabs.',
-      width: 1000,
-      height: 240,
-      caption: 'The lookup, in-tab — event strip, start time, main card and prelims.',
+      alt: 'The UFC Calendar browser extension showing an upcoming fight card, local start time, fighter matchups, Main Card and Prelims tabs, and spoiler controls.',
+      width: 1920,
+      height: 869,
+      caption: 'The lookup, in-tab — local start time, matchups, card tabs, and spoiler control.',
     },
-    plates: ['FIG. 04 — LANDING SURFACE', 'FIG. 05 — EXTENSION DETAIL'],
+    plates: ['FIG. 04 — PRODUCT PROMISE', 'FIG. 05 — EXTENSION SURFACE'],
   },
 ];
 
@@ -113,12 +116,12 @@ export default function Home() {
             Castleridge<span className="hero__mark-sub"> Labs</span>
           </p>
           <h1 className="hero__headline" id="hero-headline">
-            Software for the things people do
-            <span className="hero__headline-em"> again and again.</span>
+            AI research and
+            <span className="hero__headline-em"> software studio.</span>
           </h1>
           <p className="hero__sub">
-            We build narrow products that close one recurring loop completely —
-            and then we ship them.
+            We turn repeated work into focused products people can rely on —
+            then carry what we learn into the next one.
           </p>
           <div className="hero__actions">
             <a className="button button--primary" href="#chapters">
@@ -135,7 +138,7 @@ export default function Home() {
                 <a href={`#${chapter.key}`}>
                   <span className="hero__index-num label">{chapter.index}</span>
                   <span className="hero__index-name">{chapter.name}</span>
-                  <span className="hero__index-domain">{chapter.domain}</span>
+                  <span className="hero__index-domain">{chapter.outcome}</span>
                 </a>
               </li>
             ))}
@@ -144,7 +147,7 @@ export default function Home() {
 
         <div className="hero__meta" aria-hidden="true">
           <span>FIG. 01 — SIGNALS SETTLING INTO LOOPS</span>
-          <span>INDEPENDENT PRODUCT COMPANY</span>
+          <span>AI RESEARCH + SOFTWARE STUDIO</span>
         </div>
       </section>
 
@@ -153,17 +156,17 @@ export default function Home() {
         <div className="container">
           <Reveal as="header" className="section-head">
             <h2 className="label" id="thesis-heading">
-              Operating thesis
+              Studio thesis
             </h2>
-            <p className="section-head__note">Applied products, not a platform.</p>
+            <p className="section-head__note">Research through products, not demos.</p>
           </Reveal>
 
           <Reveal className="thesis__lede" delay={60}>
             <p>
-              Most work is not new. It repeats — weekly, without fail — and is
-              held together by memory, tabs, and workarounds. We pick one of
-              those loops, build the smallest complete product that closes it,
-              and put it in front of real users.
+              Our research starts with repeated work: the habits, decisions,
+              and handoffs held together by memory, tabs, and workarounds. We
+              study one loop, build the smallest complete product that closes
+              it, and learn from how people actually use it.
             </p>
           </Reveal>
 
@@ -318,8 +321,8 @@ export default function Home() {
                 'Every feature we skip is something we chose not to get wrong. Narrow is the strategy, not a limitation.',
               ],
               [
-                'Models are infrastructure',
-                'We are not an AI lab. The durable advantage is owning the workflow — the model underneath is a component we can swap.',
+                'Research earns its way into products',
+                'Models and methods change. The durable work is learning which workflows deserve automation, where judgment belongs, and what people will trust.',
               ],
             ].map(([title, body], i) => (
               <Reveal as="li" key={title} className="method__item" delay={i * 70}>
@@ -346,11 +349,11 @@ export default function Home() {
         <div className="container">
           <Reveal>
             <h2 className="invite__headline" id="invite-heading">
-              If you do it again tomorrow, it should not feel new.
+              Different products. One standard: make the outcome feel inevitable.
             </h2>
             <p className="invite__body">
-              The clearest way to understand Castleridge is to use what we
-              shipped. Both products are live and public.
+              Castleridge Labs researches recurring work by building focused
+              software around it. The clearest proof is what we have shipped.
             </p>
           </Reveal>
 
@@ -365,7 +368,7 @@ export default function Home() {
                 <a href={chapter.href} target="_blank" rel="noopener noreferrer">
                   <span className="invite__product-num label">{chapter.index}</span>
                   <span className="invite__product-name">{chapter.name}</span>
-                  <span className="invite__product-line">{chapter.standfirst}</span>
+                  <span className="invite__product-line">{chapter.outcome}</span>
                   <span className="invite__product-domain label">
                     {chapter.domain} <span aria-hidden="true">↗</span>
                   </span>
@@ -390,7 +393,7 @@ export default function Home() {
       <footer className="footer" role="contentinfo">
         <div className="container footer__inner">
           <span className="footer__mark">Castleridge Labs</span>
-          <span className="footer__note label">Independent product company</span>
+          <span className="footer__note label">AI research + software studio</span>
         </div>
       </footer>
     </main>
