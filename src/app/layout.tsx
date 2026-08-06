@@ -16,6 +16,7 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://castleridge-site.pages.dev'),
   title: 'Castleridge Labs — AI research and software studio.',
   description:
     'Castleridge Labs researches recurring work by building focused software products around it.',
@@ -24,11 +25,20 @@ export const metadata: Metadata = {
     description: 'AI research and software studio.',
     siteName: 'Castleridge Labs',
     type: 'website',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Castleridge Labs — AI research and software studio.',
+      },
+    ],
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title: 'Castleridge Labs',
     description: 'AI research and software studio.',
+    images: ['/og-image.png'],
   },
   robots: {
     index: true,
