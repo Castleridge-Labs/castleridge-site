@@ -475,6 +475,19 @@ img, svg, canvas {
     radial-gradient(90% 70% at 50% 120%, rgba(224, 27, 36, 0.08), transparent 70%);
 }
 
+.chapter--aivas {
+  --chapter-ground: #0a0a0b;
+  --chapter-ink: #ece7dd;
+  --chapter-dim: #a8a29a;
+  --chapter-faint: #6f6b65;
+  --chapter-accent: #e88436;
+  --chapter-accent-soft: rgba(232, 132, 54, 0.16);
+  --chapter-rule: rgba(236, 231, 221, 0.12);
+  --chapter-field:
+    radial-gradient(62% 48% at 78% 8%, rgba(232, 132, 54, 0.2), transparent 70%),
+    radial-gradient(80% 60% at 20% 110%, rgba(232, 132, 54, 0.07), transparent 68%);
+}
+
 /* ── chapter lead column ────────────────────────────────────────── */
 
 .chapter__lead { position: relative; }
@@ -718,7 +731,7 @@ img, svg, canvas {
 .invite__products {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
   margin-top: 3rem;
   text-align: left;
@@ -745,6 +758,11 @@ img, svg, canvas {
 .invite__product--ufc a:hover {
   border-color: rgba(224, 27, 36, 0.65);
   background: rgba(224, 27, 36, 0.09);
+}
+
+.invite__product--aivas a:hover {
+  border-color: rgba(232, 132, 54, 0.65);
+  background: rgba(232, 132, 54, 0.09);
 }
 
 .invite__product-name {
