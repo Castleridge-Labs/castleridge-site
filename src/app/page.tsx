@@ -92,6 +92,35 @@ const CHAPTERS: Chapter[] = [
     },
     plates: ['FIG. 04 — PRODUCT PROMISE', 'FIG. 05 — EXTENSION SURFACE'],
   },
+  {
+    key: 'aivas',
+    index: '03',
+    name: 'AI VAs',
+    href: 'https://www.aivas.cloud/',
+    domain: 'aivas.cloud',
+    outcome: 'One inbox, every enquiry answered.',
+    headline: 'One inbox, every enquiry answered.',
+    standfirst: 'AI Virtual Assistants for business chat that keep the conversation going.',
+    loop: ['Enquire', 'Reply', 'Review', 'Book'],
+    body:
+      'Business enquiries arrive in Instagram DMs at all hours — openings, prices, bookings — and go cold when nobody is free to answer. The product closes that loop in the inbox where it already happens: the assistant replies in the operator’s voice, escalates anything off-script for human sign-off, and carries a qualified lead through to a booked appointment.',
+    observed:
+      'The public surface leads with a single promise — one inbox, every enquiry answered — and shows the loop as four moves: answered DMs, a human review queue for off-script asks, logged conversion, and a calendar confirmation instead of another to-do.',
+    hero: {
+      src: '/product-captures/aivas-hero.jpg',
+      alt: 'The public aivas.cloud sign-in page with the AI VAs mark, the promise “One inbox, every enquiry answered”, and a showcase of Instagram DM, review, analytics, and booking cards.',
+      width: 1920,
+      height: 900,
+    },
+    detail: {
+      src: '/product-captures/aivas-detail.jpg',
+      alt: 'AI VAs public showcase: an Instagram business chat booking a Thursday session, conversion bars, calendar confirmation, and off-script escalations to a human.',
+      width: 1920,
+      height: 1493,
+      caption: 'The loop in the inbox — reply, review, convert, and book without leaving the chat.',
+    },
+    plates: ['FIG. 06 — PRODUCT PROMISE', 'FIG. 07 — INBOX SURFACE'],
+  },
 ];
 
 export default function Home() {
@@ -301,20 +330,18 @@ export default function Home() {
             <h2 className="label" id="method-heading">
               The connective tissue
             </h2>
-            <p className="section-head__note">
-              Two products, one method — and the next loop already in the workshop.
-            </p>
+            <p className="section-head__note">Three products, one method.</p>
           </Reveal>
 
           <ul className="method__list">
             {[
               [
                 'One loop, closed end to end',
-                'A product earns its place by finishing a loop, not by covering a category. Learn → Teach → Interview → Apply. Card → Night → Result.',
+                'A product earns its place by finishing a loop, not by covering a category. Learn → Teach → Interview → Apply. Card → Night → Result. Enquire → Reply → Review → Book.',
               ],
               [
                 'Meet the loop where it happens',
-                'Interview prep lives on a study surface. A fight lookup lives in the browser tab. The shape of the product follows the shape of the habit.',
+                'Interview prep lives on a study surface. A fight lookup lives in the browser tab. Business chat lives in the Instagram inbox. The shape of the product follows the shape of the habit.',
               ],
               [
                 'Scope is a decision',
@@ -331,16 +358,6 @@ export default function Home() {
               </Reveal>
             ))}
           </ul>
-
-          <Reveal className="workshop" delay={80}>
-            <p className="workshop__label label">In the workshop</p>
-            <p className="workshop__body">
-              <strong>Agent Fleet</strong> — an exploration into reusable,
-              role-specific agents for recurring operational work. Scope,
-              autonomy, and viability are still being tested. Nothing is being
-              sold, and there is nothing public to show yet.
-            </p>
-          </Reveal>
         </div>
       </section>
 
